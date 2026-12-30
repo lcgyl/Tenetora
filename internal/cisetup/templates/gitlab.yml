@@ -1,0 +1,20 @@
+stages:
+  - verify
+
+tenetora_audit:
+  stage: verify
+  image: buildpack-deps:bookworm-scm
+  script:
+    - curl -fsSL https://raw.githubusercontent.com/lcgyl/Tenetora/main/install.sh | bash -s -- --release-index-base "$TENETORA_RELEASE_INDEX_BASE" --channel stable --runtime-only --no-cli --lang en
+    - export PATH="$HOME/.tenetora/bin:$PATH"
+    - tenetora validate
+    - tenetora audit --strict --format junit > tenetora-audit.xml
+    - tenetora run-all --runner go
+    - tenetora guard --action claim --claim-kind completion --check-proof-only --expected-verification-command "tenetora validate && tenetora audit --strict --format junit && tenetora run-all --runner go" --json > tenetora-completion-claim.json
+  artifacts:
+    when: always
+    reports:
+      junit: tenetora-audit.xml
+    paths:
+      - tenetora-audit.xml
+      - tenetora-completion-claim.json

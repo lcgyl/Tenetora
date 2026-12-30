@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: tenetora-commit-guard
+        name: Tenetora commit guard
+        entry: tenetora guard --action commit
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: tenetora-commit-message
+        name: Tenetora detailed commit message guard
+        entry: tenetora guard --action commit --operation commit --commit-message-file
+        language: system
+        stages: [commit-msg]

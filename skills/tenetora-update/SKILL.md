@@ -17,20 +17,27 @@ use tenetora-update 更新 .tenetora
 
 Do not ask the user to paste the internal repair/refresh/review command sequence as a prompt. The skill owns those steps after it is invoked.
 
-Skill package upgrade and project `.tenetora` maintenance are separate operations. To refresh the currently installed Tenetora package across tools, use `tenetora upgrade --apply` or rerun the online installer without scope flags. Upgrade updates all existing global/project surfaces in the current environment and project, but never creates a missing tool or scope. Before writes it snapshots the managed CLI runtime, Git hooks, ignored Hook state, and `.tenetora/.gitignore`; CLI bootstrap runs under a machine lock, then Hook convergence and volatile alignment-state ignore convergence follow. A later failure restores the snapshot unless a concurrent edit is detected. Use `tenetora install` when a new installation surface is intentionally required.
+Use `tenetora upgrade --check` to review the installed package and its existing surfaces, then `tenetora upgrade` for an authorized Go-to-Go upgrade. This skill handles project `.tenetora` maintenance. Use `tenetora install` when the user asks to create a new installation surface.
 
 ## Freshness Gate
 
-Before using cached instructions, ensure the CLI and read the latest runtime copy:
+Select the managed launcher for the current installation. Use the configured
+`TENETORA_HOME` or the user's default `.tenetora` directory. The launcher is
+`bin/tenetora` on macOS and Linux and `bin/tenetora.exe` on Windows. Use its
+absolute path for the rest of the workflow, including when PATH lacks Tenetora.
+A PATH result is usable after matching it to the selected installation.
 
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-<returned-absolute-command> skill-instructions --skill tenetora-update
+Run `version --json` through that launcher and confirm that `engine` is `go`. Read the
+runtime copy of this Skill through the same absolute launcher:
+
+```text
+<absolute-tenetora> skill-instructions --skill tenetora-update
 ```
 
-`<tenetora-skill-dir>` means this exact skill instance loaded by the current host. Use the JSON `command` absolute path for every later CLI call. Never fall back to another host's `.agents/skills`, `.codex/skills`, `.claude/skills`, `.cursor/skills`, `.opencode/skills`, or `.zcode/skills`; never use or persist `PYTHONPATH=<tool-skill>/cli python -m tenetora.cli` as an alias, rule, or normal invocation. Direct `PYTHONPATH` execution is only a bounded diagnostic from a checked-out Tenetora source tree.
-
-If the returned content differs from this loaded skill, follow the returned instructions instead of cached text.
+Use the embedded instructions if they differ from the cached Skill. A missing
+or invalid launcher needs the documented native installation or repair
+workflow. Handle either operation separately from project governance.
+Resolve the runtime home independently of host Skill directories.
 
 ## Host Dispatch Availability Gate
 
@@ -67,16 +74,6 @@ Ordinary business code edits do not require `.tenetora` updates unless they chan
 - Do not use to create the first `.tenetora`; use `tenetora-init`.
 - Do not use as a substitute for audit acceptance; use `tenetora-audit` after updating.
 - Do not apply high-risk changes such as replace, source migration, permission expansion, local path retention, or secret handling without user confirmation.
-
-## Required Setup
-
-Locate the installed `tenetora` router skill and ensure the shared CLI:
-
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-```
-
-Treat `available: true` plus `path_ready: false` as usable. Continue silently with the absolute `command` value returned by `ensure_cli.py`; PATH is optional terminal ergonomics and should be mentioned only when the user asks about direct terminal invocation.
 
 When a project update target contains independent Git submodules, resolve `--repository-scope` before the update pipeline starts. Interactive runs must ask the user to choose `parent`, `all`, or explicit submodule paths; non-interactive runs without a selection must stop before the first write. Parent refreshes keep child source files out of parent evidence, and `all` processes each repository as its own lifecycle target.
 
@@ -125,7 +122,7 @@ tenetora repair --apply --fix all
 
 If repair reports a skipped or unrecoverable `CLAUDE.local.md` migration, stop and ask the user for the missing backup or explicit manual recovery instructions.
 
-The high-level `tenetora update` command runs three missing-only lifecycle repairs before validation: skeleton-first planning, decision alignment, then subagent governance. They add missing canonical files and minimal task-start consumption gates without replacing project-owned content. To inspect or apply the planning compatibility unit:
+Run the applicable missing-only lifecycle repairs before validation. Apply skeleton-first planning, decision alignment, or subagent governance repairs when the report identifies them. They add missing canonical files and minimal task-start consumption gates while preserving project-owned content. To inspect or apply the planning compatibility unit:
 
 ```bash
 tenetora repair --check --fix skeleton-first-planning
@@ -141,11 +138,10 @@ tenetora repair --apply --fix subagent-governance
 
 This repair may add the missing dispatch rule, four role specs, cache ignore entries, task-start consumption note, and loop schema v3 fields. New defaults include the three-level resolution and isolation qualification, but the repair must preserve an existing same-name file byte for byte and must not append duplicate managed blocks. Existing project specs are authoritative even when they predate built-in fallback wording.
 
-Then run checks:
+Run validation and strict audit before refreshing project evidence or applying a review. Stop the update if either exits nonzero, and resolve the findings before retrying.
 
 ```bash
-tenetora validate
-tenetora audit --strict
+tenetora validate && tenetora audit --strict
 ```
 
 Before applying rule, workflow, agent, or documentation changes, run the action guard:
@@ -161,16 +157,14 @@ tenetora audit --record-history
 tenetora audit --trend
 ```
 
-If drift or stale evidence exists, preview first:
+If drift or stale evidence exists, preview the shipped default differences:
 
 ```bash
-tenetora update
-tenetora refresh --strategy diff
-tenetora refresh --tools auto --strategy diff
+tenetora refresh --preview
 tenetora review
 ```
 
-Read the newest update report, patch, evidence, and migration plan before applying anything.
+Review the current evidence and migration plan. Use `tenetora refresh --strategy diff` to refresh evidence and prepare candidates once the project scope is settled.
 
 If `.tenetora` changed and verification passed, record the verification claim in the same turn,
 before reporting completion or handing the work to a later commit/push/tag step:
@@ -227,7 +221,6 @@ Use CLI evidence for facts and model reasoning for semantic decisions.
 Preferred apply path:
 
 ```bash
-tenetora update
 tenetora review --apply --strategy merge --migrate plan --tools auto
 ```
 
@@ -243,7 +236,7 @@ Confirmation runs validation and strict audit. Passing checks advance `defaults_
 
 Do not run this confirmation pre-emptively, in unattended CI, or to silence the upgrade reminder. A missing, rejected, or incomplete semantic merge must not receive either a current or pending review record. Failed validation does not record a review.
 
-`tenetora update` is the high-level project `.tenetora` maintenance command. It defaults to `--migrate plan`; pass `--migrate merge` only after new migration sources are approved. `tenetora update -g/-i/-b` is the lower-level skill-install refresh path; use `upgrade --check/--apply` for normal skill package upgrades.
+Use `tenetora refresh` or `tenetora review --apply` for project `.tenetora` maintenance. Pass `--migrate merge` only after new migration sources are approved. Use `tenetora update` to refresh installed tool surfaces and `tenetora upgrade --check` followed by `tenetora upgrade` to update the Go package.
 
 Do not use replace unless the user explicitly approves it.
 
@@ -329,7 +322,7 @@ tenetora run-all
 tenetora recap --write
 ```
 
-Run `tenetora run-all` before final review, scoring, or acceptance. Use `tenetora run-all --runner python` in Windows, minimal CI images, or any environment without bash. Custom project checks belong in `.tenetora/guardrails/custom/` and must use the same `ERROR/FIX/SEE` failure style. If guardrails are skipped because the runner is unavailable or out of scope, record the reason explicitly.
+Run `tenetora run-all` before final review, scoring, or acceptance. The Go launcher runs the built-in checks on each platform. Project custom scripts still require their own interpreter. Custom project checks belong in `.tenetora/guardrails/custom/` and must use the same `ERROR/FIX/SEE` failure style. If guardrails are skipped because the runner is unavailable or out of scope, record the reason explicitly.
 
 Report updated files, skipped high-risk changes, remaining drift, `.tenetora/changes/INDEX.md`, and whether `.tenetora` is now stable, reliable, controlled, and content-dense.
 

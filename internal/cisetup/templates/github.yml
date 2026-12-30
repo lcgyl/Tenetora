@@ -1,0 +1,39 @@
+name: Tenetora
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tenetora
+        env:
+          TENETORA_RELEASE_INDEX_BASE: ${{ vars.TENETORA_RELEASE_INDEX_BASE }}
+        run: curl -fsSL https://raw.githubusercontent.com/lcgyl/Tenetora/main/install.sh | bash -s -- --release-index-base "$TENETORA_RELEASE_INDEX_BASE" --channel stable --runtime-only --no-cli --lang en
+      - name: Validate Tenetora project
+        run: |
+          export PATH="$HOME/.tenetora/bin:$PATH"
+          tenetora validate
+          tenetora audit --strict --format sarif > tenetora-audit.sarif
+          tenetora run-all --runner go
+      - name: Verify completion claim
+        if: always()
+        run: |
+          export PATH="$HOME/.tenetora/bin:$PATH"
+          tenetora guard --action claim --claim-kind completion --check-proof-only --expected-verification-command "tenetora validate && tenetora audit --strict --format sarif && tenetora run-all --runner go" --json > tenetora-completion-claim.json
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: tenetora-audit.sarif
+      - name: Upload Tenetora evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tenetora-evidence
+          path: |
+            tenetora-audit.sarif
+            tenetora-completion-claim.json
