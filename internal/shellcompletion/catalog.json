@@ -1,0 +1,1109 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "name": "aggregate-claim",
+      "options": [
+        "--check",
+        "--child-proof",
+        "--create",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "-p"
+      ]
+    },
+    {
+      "name": "alignment",
+      "options": [
+        "--accept-risk",
+        "--apply",
+        "--attempt-status",
+        "--block",
+        "--confirmation-actor-id",
+        "--confirmation-event-id",
+        "--confirmation-reason",
+        "--confirmation-source",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--execution-attempt-id",
+        "--expected-revision",
+        "--goal",
+        "--help",
+        "--host-session-id",
+        "--json",
+        "--lang",
+        "--model",
+        "--owner-id",
+        "--path",
+        "--provider",
+        "--reason",
+        "--record-decision",
+        "--risk-level",
+        "--session-id",
+        "--tool",
+        "--write-document",
+        "-p"
+      ]
+    },
+    {
+      "name": "alignment-route",
+      "options": [
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--create",
+        "--help",
+        "--json",
+        "--lang",
+        "--message",
+        "--owner-id",
+        "--path",
+        "--request-id",
+        "--resolve",
+        "--select",
+        "--session-id",
+        "--status",
+        "--tool",
+        "-p"
+      ]
+    },
+    {
+      "name": "audit",
+      "options": [
+        "--format",
+        "--help",
+        "--json",
+        "--lang",
+        "--min-score",
+        "--module",
+        "--path",
+        "--profile",
+        "--reconcile",
+        "--record-history",
+        "--strict",
+        "--trend",
+        "--write",
+        "-j",
+        "-p",
+        "-s"
+      ]
+    },
+    {
+      "name": "audit-configs",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--reconcile",
+        "--write",
+        "-j",
+        "-p"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "options": [
+        "--help",
+        "--hook-platform",
+        "--hooks",
+        "--include-refresh",
+        "--json",
+        "--keep-going",
+        "--lang",
+        "--path",
+        "--samples",
+        "--soft-budget-ms",
+        "--write",
+        "-j",
+        "-p"
+      ]
+    },
+    {
+      "name": "capture-rule",
+      "options": [
+        "--apply",
+        "--destination",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--source",
+        "--text",
+        "-j",
+        "-p"
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "options": [
+        "--conversation-continuity-id",
+        "--create",
+        "--execution-attempt-id",
+        "--goal-fingerprint",
+        "--help",
+        "--id",
+        "--inspect",
+        "--json",
+        "--lang",
+        "--list",
+        "--model",
+        "--owner-id",
+        "--path",
+        "--provider",
+        "--session-id",
+        "--tool",
+        "--ttl-days",
+        "-h"
+      ]
+    },
+    {
+      "name": "cleanup",
+      "options": [
+        "--apply",
+        "--cache",
+        "--dry-run",
+        "--help",
+        "--home",
+        "--json",
+        "--lang",
+        "--path",
+        "--purge",
+        "--yes"
+      ]
+    },
+    {
+      "name": "completion",
+      "options": [
+        "--help",
+        "--lang",
+        "-h"
+      ]
+    },
+    {
+      "name": "cross-impact",
+      "options": [
+        "--analyze",
+        "--changed-file",
+        "--check",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--producer",
+        "-p"
+      ]
+    },
+    {
+      "name": "delegation",
+      "options": [
+        "--all-sessions",
+        "--apply",
+        "--assignment",
+        "--blocker",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--dispatch-id",
+        "--execution-status",
+        "--expected-revision",
+        "--finding-outcome",
+        "--fix-regression",
+        "--git-path",
+        "--help",
+        "--host-agent",
+        "--host-tool",
+        "--isolation-level",
+        "--json",
+        "--lang",
+        "--observation-id",
+        "--owner-id",
+        "--path",
+        "--reason",
+        "--report-file",
+        "--report-text",
+        "--resolution-mode",
+        "--resolve-review-debt",
+        "--result",
+        "--review-scope",
+        "--role",
+        "--session-id",
+        "--subject-kind",
+        "--tool",
+        "--trigger",
+        "--verification-command",
+        "--verification-status",
+        "-p"
+      ]
+    },
+    {
+      "name": "diagnostics",
+      "options": [
+        "--force",
+        "--help",
+        "--json",
+        "--lang",
+        "--output",
+        "--path",
+        "--scope",
+        "--tools",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "doctor",
+      "options": [
+        "--fix",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--scope",
+        "--tools",
+        "-j",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "export",
+      "options": [
+        "--adopt",
+        "--check",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--write"
+      ]
+    },
+    {
+      "name": "feature",
+      "options": [
+        "--acceptance",
+        "--allow-path",
+        "--claim-proof",
+        "--contract-file",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--criterion",
+        "--criterion-check",
+        "--criterion-review",
+        "--deliverable",
+        "--depends-on",
+        "--duration-ms",
+        "--evidence-level",
+        "--evidence-mode",
+        "--feature",
+        "--file",
+        "--help",
+        "--json",
+        "--lang",
+        "--name",
+        "--outcome",
+        "--owner-id",
+        "--path",
+        "--rationale",
+        "--reset-evidence",
+        "--reviewer-kind",
+        "--role",
+        "--scope",
+        "--session-id",
+        "--task",
+        "--timebox",
+        "--timeout",
+        "--title",
+        "--tool",
+        "--verification-command",
+        "-p"
+      ]
+    },
+    {
+      "name": "guard",
+      "options": [
+        "--acceptance-criterion",
+        "--action",
+        "--alignment-id",
+        "--check-proof-only",
+        "--claim-kind",
+        "--claim-proof",
+        "--commit-message",
+        "--commit-message-file",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--execution-attempt-id",
+        "--execution-receipt",
+        "--expected-verification-command",
+        "--file",
+        "--git-index-file",
+        "--git-path",
+        "--goal",
+        "--help",
+        "--hook-timeout",
+        "--json",
+        "--lang",
+        "--model",
+        "--non-goal",
+        "--operation",
+        "--owner-id",
+        "--path",
+        "--provider",
+        "--require-message",
+        "--resume-completion",
+        "--risk-level",
+        "--scope",
+        "--session-id",
+        "--source",
+        "--stdin",
+        "--strict-evidence",
+        "--text",
+        "--tool",
+        "--verification-arg",
+        "--verification-command",
+        "--verification-scope",
+        "--verification-status",
+        "-p"
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": [
+        "--conversation-continuity-id",
+        "--goal-fingerprint",
+        "--help",
+        "--id",
+        "--json",
+        "--lang",
+        "--path",
+        "--request-id",
+        "--source-owner-id",
+        "--target-owner-id",
+        "--token",
+        "--ttl-days"
+      ]
+    },
+    {
+      "name": "hook",
+      "options": [
+        "--help",
+        "--lang",
+        "--path",
+        "--platform",
+        "--runtime-check",
+        "--sdk-input"
+      ]
+    },
+    {
+      "name": "hooks",
+      "options": [
+        "--action",
+        "--cli-command",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "-p"
+      ]
+    },
+    {
+      "name": "impact",
+      "options": [
+        "--affected-file",
+        "--baseline-command",
+        "--baseline-reason",
+        "--baseline-status",
+        "--expected-preflight-id",
+        "--git-path",
+        "--help",
+        "--impact-tool",
+        "--json",
+        "--kind",
+        "--lang",
+        "--path",
+        "--reason",
+        "--reference-count",
+        "--replace",
+        "--rescan-command",
+        "--rescan-status",
+        "--scope",
+        "--summary",
+        "--symbol",
+        "--verification-command",
+        "--verification-status",
+        "-p"
+      ]
+    },
+    {
+      "name": "init",
+      "options": [
+        "--allow-mixed-governance",
+        "--defaults",
+        "--entrypoints",
+        "--force",
+        "--gitignore",
+        "--help",
+        "--include-global-migration-scan",
+        "--json",
+        "--lang",
+        "--migrate",
+        "--mode",
+        "--offer-codex-hooks-only",
+        "--path",
+        "--profile",
+        "--repository-scope",
+        "--skip-global-migration-scan",
+        "--tools",
+        "--update-strategy",
+        "--write",
+        "-f",
+        "-m",
+        "-p",
+        "-t",
+        "-w"
+      ]
+    },
+    {
+      "name": "insights",
+      "options": [
+        "--days",
+        "--help",
+        "--investment-head",
+        "--investment-month",
+        "--investment-review",
+        "--json",
+        "--lang",
+        "--path"
+      ]
+    },
+    {
+      "name": "install",
+      "options": [
+        "--allow-skills-only",
+        "--allow-tracked-codex-hooks",
+        "--both",
+        "--codex-hooks",
+        "--configure-path",
+        "--dry-run",
+        "--force",
+        "--global",
+        "--help",
+        "--in-project",
+        "--json",
+        "--lang",
+        "--mode",
+        "--no-progress",
+        "--no-prune-shadowed",
+        "--path",
+        "--progress",
+        "--prune-shadowed",
+        "--require-full",
+        "--scope",
+        "--sha256",
+        "--shell",
+        "--source-dir",
+        "--takeover-legacy",
+        "--tools",
+        "--verbose",
+        "--zip-file",
+        "-b",
+        "-f",
+        "-g",
+        "-i",
+        "-j",
+        "-m",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "installations",
+      "options": [
+        "--auto",
+        "--dry-run",
+        "--expired",
+        "--help",
+        "--json",
+        "--lang",
+        "--max-candidates",
+        "--max-depth",
+        "--path",
+        "--root",
+        "--stale",
+        "--tools"
+      ]
+    },
+    {
+      "name": "local-env",
+      "options": [
+        "--allow",
+        "--help",
+        "--json",
+        "--lang",
+        "--list",
+        "--path",
+        "--revoke",
+        "-p"
+      ]
+    },
+    {
+      "name": "loop-state",
+      "options": [
+        "--adopt-legacy",
+        "--alignment-id",
+        "--alignment-proof",
+        "--blocker",
+        "--clear-blocker",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--exit-criteria",
+        "--expected-revision",
+        "--goal",
+        "--handoff-sha256",
+        "--help",
+        "--json",
+        "--lang",
+        "--latest-step",
+        "--latest-verification",
+        "--next-prompt",
+        "--note",
+        "--owner-id",
+        "--path",
+        "--reset",
+        "--session-id",
+        "--status",
+        "--tool",
+        "--write",
+        "-p"
+      ]
+    },
+    {
+      "name": "migrate",
+      "options": [
+        "--allow-mixed",
+        "--apply",
+        "--check",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--plan",
+        "-p"
+      ]
+    },
+    {
+      "name": "observe",
+      "options": [
+        "--child-id",
+        "--continuity-id",
+        "--dispatch-event",
+        "--dispatch-id",
+        "--event",
+        "--help",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--platform",
+        "--reason",
+        "--session-id"
+      ]
+    },
+    {
+      "name": "onboarding",
+      "options": [
+        "--decline",
+        "--dismiss",
+        "--help",
+        "--home",
+        "--json",
+        "--lang",
+        "--path",
+        "--tool",
+        "-p"
+      ]
+    },
+    {
+      "name": "preflight",
+      "options": [
+        "--allow-skills-only",
+        "--allow-tracked-codex-hooks",
+        "--both",
+        "--codex-hooks",
+        "--dry-run",
+        "--force",
+        "--global",
+        "--help",
+        "--in-project",
+        "--json",
+        "--lang",
+        "--mode",
+        "--no-progress",
+        "--no-prune-shadowed",
+        "--path",
+        "--progress",
+        "--prune-shadowed",
+        "--require-full",
+        "--scope",
+        "--takeover-legacy",
+        "--tools",
+        "--verbose",
+        "-b",
+        "-f",
+        "-g",
+        "-i",
+        "-j",
+        "-m",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "profile",
+      "options": [
+        "--admin-confirmation",
+        "--admin-id",
+        "--ci-minimum",
+        "--expected-revision",
+        "--help",
+        "--inspect",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--profile",
+        "--reason",
+        "--set",
+        "-h"
+      ]
+    },
+    {
+      "name": "prompt-guard",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--source",
+        "--stdin",
+        "--text"
+      ]
+    },
+    {
+      "name": "recap",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--write",
+        "-j",
+        "-p",
+        "-w"
+      ]
+    },
+    {
+      "name": "refresh",
+      "options": [
+        "--defaults",
+        "--entrypoints",
+        "--gitignore",
+        "--help",
+        "--include-global-migration-scan",
+        "--json",
+        "--lang",
+        "--migrate",
+        "--mode",
+        "--path",
+        "--preview",
+        "--profile",
+        "--repository-scope",
+        "--skip-global-migration-scan",
+        "--strategy",
+        "--tools",
+        "-m",
+        "-p",
+        "-t"
+      ]
+    },
+    {
+      "name": "release-evidence",
+      "options": [
+        "--artifact",
+        "--artifact-url",
+        "--commit",
+        "--help",
+        "--json",
+        "--lang",
+        "--output",
+        "--path",
+        "--platform",
+        "--verified-at",
+        "--workflow-url",
+        "-p"
+      ]
+    },
+    {
+      "name": "release-readiness",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--release-record",
+        "--require-independent-review",
+        "-p"
+      ]
+    },
+    {
+      "name": "repair",
+      "options": [
+        "--apply",
+        "--check",
+        "--conversation-continuity-id",
+        "--conversation-id",
+        "--fix",
+        "--help",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--rebuild-history-view",
+        "--session-id",
+        "--tool",
+        "-j",
+        "-p"
+      ]
+    },
+    {
+      "name": "repository-units",
+      "options": [
+        "--claim-proof",
+        "--force",
+        "--git-head",
+        "--git-path",
+        "--gitlink",
+        "--gitlink-path",
+        "--help",
+        "--json",
+        "--lang",
+        "--module",
+        "--path",
+        "--verification-command",
+        "--verification-evidence",
+        "-p"
+      ]
+    },
+    {
+      "name": "review",
+      "options": [
+        "--apply",
+        "--confirm-defaults-reviewed",
+        "--defaults",
+        "--entrypoints",
+        "--gitignore",
+        "--help",
+        "--include-global-migration-scan",
+        "--json",
+        "--lang",
+        "--migrate",
+        "--mode",
+        "--path",
+        "--repository-scope",
+        "--skip-global-migration-scan",
+        "--strategy",
+        "--tools",
+        "-m",
+        "-p",
+        "-t"
+      ]
+    },
+    {
+      "name": "rollback",
+      "options": [
+        "--apply",
+        "--confirm",
+        "--conversation-continuity-id",
+        "--goal-fingerprint",
+        "--help",
+        "--in-place",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--plan",
+        "--plan-id",
+        "--session-id",
+        "--to",
+        "--worktree-path",
+        "-h"
+      ]
+    },
+    {
+      "name": "route",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--message",
+        "--no-record",
+        "--path",
+        "-p"
+      ]
+    },
+    {
+      "name": "rules",
+      "options": [
+        "--context",
+        "--help",
+        "--json",
+        "--lang",
+        "--no-record",
+        "--path",
+        "-p"
+      ]
+    },
+    {
+      "name": "run-all",
+      "options": [
+        "--help",
+        "--hook-timeout",
+        "--json",
+        "--lang",
+        "--only",
+        "--path",
+        "--runner",
+        "-p"
+      ]
+    },
+    {
+      "name": "setup",
+      "options": [
+        "--channel",
+        "--configure-path",
+        "--dry-run",
+        "--help",
+        "--home",
+        "--json",
+        "--lang",
+        "--manifest-url",
+        "--mirror-url",
+        "--release-descriptor-file",
+        "--release-index-base",
+        "--runtime-only",
+        "--sha256",
+        "--shell",
+        "--source-dir",
+        "--zip-file",
+        "--zip-url"
+      ]
+    },
+    {
+      "name": "setup-ci",
+      "options": [
+        "--check",
+        "--force",
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "--provider",
+        "--write",
+        "-p"
+      ]
+    },
+    {
+      "name": "skill-instructions",
+      "options": [
+        "--help",
+        "--lang",
+        "--skill"
+      ]
+    },
+    {
+      "name": "state",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "-p"
+      ]
+    },
+    {
+      "name": "status",
+      "options": [
+        "--acknowledge",
+        "--expires-days",
+        "--help",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--reason",
+        "--scope",
+        "--tools",
+        "--unacknowledge",
+        "--verbose",
+        "-j",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "trail",
+      "options": [
+        "--help",
+        "--json",
+        "--keep-events",
+        "--lang",
+        "--path",
+        "-h"
+      ]
+    },
+    {
+      "name": "uninstall",
+      "options": [
+        "--apply",
+        "--cache",
+        "--dry-run",
+        "--help",
+        "--home",
+        "--include-host-integrations",
+        "--json",
+        "--lang",
+        "--path",
+        "--purge",
+        "--yes"
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        "--allow-skills-only",
+        "--allow-tracked-codex-hooks",
+        "--both",
+        "--codex-hooks",
+        "--dry-run",
+        "--force",
+        "--global",
+        "--help",
+        "--in-project",
+        "--json",
+        "--lang",
+        "--mode",
+        "--no-progress",
+        "--no-prune-shadowed",
+        "--path",
+        "--progress",
+        "--prune-shadowed",
+        "--require-full",
+        "--scope",
+        "--takeover-legacy",
+        "--tools",
+        "--verbose",
+        "-b",
+        "-f",
+        "-g",
+        "-i",
+        "-j",
+        "-m",
+        "-p",
+        "-s",
+        "-t"
+      ]
+    },
+    {
+      "name": "upgrade",
+      "options": [
+        "--allow-skills-only",
+        "--allow-tracked-codex-hooks",
+        "--apply",
+        "--both",
+        "--channel",
+        "--check",
+        "--codex-hooks",
+        "--configure-path",
+        "--dry-run",
+        "--force",
+        "--global",
+        "--help",
+        "--in-project",
+        "--json",
+        "--lang",
+        "--manifest-url",
+        "--mirror-url",
+        "--no-cli",
+        "--no-configure-path",
+        "--no-progress",
+        "--no-prune-shadowed",
+        "--progress",
+        "--prune-shadowed",
+        "--release-descriptor-file",
+        "--release-index-base",
+        "--require-full",
+        "--sha256",
+        "--verbose",
+        "--zip-file",
+        "--zip-url",
+        "-b",
+        "-f",
+        "-g",
+        "-i",
+        "-j"
+      ]
+    },
+    {
+      "name": "validate",
+      "options": [
+        "--help",
+        "--json",
+        "--lang",
+        "--path",
+        "-j",
+        "-p"
+      ]
+    },
+    {
+      "name": "verification-plan",
+      "options": [
+        "--git-path",
+        "--help",
+        "--json",
+        "--lang",
+        "--operation",
+        "--path",
+        "--scope",
+        "--staged",
+        "-p"
+      ]
+    },
+    {
+      "name": "verify",
+      "options": [
+        "--command",
+        "--help",
+        "--json",
+        "--lang",
+        "--owner-id",
+        "--path",
+        "--scope",
+        "--timeout",
+        "-h",
+        "-p"
+      ]
+    },
+    {
+      "name": "version",
+      "options": [
+        "--help",
+        "--json",
+        "--lang"
+      ]
+    }
+  ]
+}

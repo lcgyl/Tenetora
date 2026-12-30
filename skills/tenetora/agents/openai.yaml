@@ -1,6 +1,0 @@
-interface:
-  display_name: "Tenetora"
-  short_description: "Bootstrap shared AI repo harnesses"
-  default_prompt: "Use $tenetora to route shared .tenetora governance; use $tenetora-plan in Plan mode or for complex/large work before implementation, and use lifecycle skills for initialization, updates, audits, bounded continuation, or untrusted external content."
-policy:
-  allow_implicit_invocation: true

@@ -1,0 +1,800 @@
+{
+  "required_files": {
+    "stability": [
+      ".tenetora/README.md",
+      ".tenetora/agents/generic.md",
+      ".tenetora/agents/researcher.md",
+      ".tenetora/agents/planner.md",
+      ".tenetora/agents/implementer.md",
+      ".tenetora/agents/reviewer.md",
+      ".tenetora/docs/architecture/overview.md",
+      ".tenetora/docs/conventions/README.md",
+      "AGENTS.md"
+    ],
+    "reliability": [
+      ".tenetora/workflows/task-start.md",
+      ".tenetora/workflows/verification.md",
+      ".tenetora/workflows/completion.md",
+      ".tenetora/workflows/decision-alignment.md",
+      ".tenetora/wiki/project-map.md",
+      ".tenetora/wiki/technology.md",
+      ".tenetora/wiki/architecture.md",
+      ".tenetora/guardrails/quality-gates.md",
+      ".tenetora/guardrails/ci.md",
+      ".tenetora/templates/implementation-plan.md",
+      ".tenetora/templates/alignment-handoff.md",
+      ".tenetora/templates/subagents/code-reviewer.spec.md",
+      ".tenetora/templates/subagents/security-auditor.spec.md",
+      ".tenetora/templates/subagents/codebase-scout.spec.md",
+      ".tenetora/templates/subagents/implementer.spec.md"
+    ],
+    "control": [
+      ".tenetora/rules/project.md",
+      ".tenetora/rules/security.md",
+      ".tenetora/rules/git.md",
+      ".tenetora/rules/prompt-injection.md",
+      ".tenetora/rules/subagent-dispatch.md",
+      ".tenetora/workflows/untrusted-input.md",
+      ".tenetora/skills/prompt-guard.md",
+      ".tenetora/skills/decision-interview.md",
+      ".tenetora/guardrails/checks/run-all.sh",
+      ".tenetora/guardrails/checks/secret-scan.sh",
+      ".tenetora/guardrails/checks/local-path-scan.sh",
+      ".tenetora/guardrails/checks/stale-doc-scan.sh",
+      ".tenetora/automation/worktree-verify.sh",
+      ".tenetora/automation/environment-review.md"
+    ]
+  },
+  "critical_required": [
+    ".tenetora/README.md",
+    ".tenetora/guardrails/checks/local-path-scan.sh",
+    ".tenetora/guardrails/checks/run-all.sh",
+    ".tenetora/guardrails/checks/secret-scan.sh",
+    ".tenetora/guardrails/checks/stale-doc-scan.sh",
+    ".tenetora/rules/git.md",
+    ".tenetora/rules/security.md",
+    ".tenetora/workflows/verification.md",
+    "AGENTS.md"
+  ],
+  "provenance_paths": [
+    ".tenetora/wiki/project-map.md",
+    ".tenetora/wiki/technology.md",
+    ".tenetora/wiki/architecture.md",
+    ".tenetora/docs/architecture/overview.md",
+    ".tenetora/docs/architecture/boundaries.md",
+    ".tenetora/docs/architecture/data-flow.md",
+    ".tenetora/docs/conventions/README.md",
+    ".tenetora/guardrails/quality-gates.md",
+    ".tenetora/guardrails/ci.md"
+  ],
+  "content_density_dirs": [
+    ".tenetora/agents",
+    ".tenetora/rules",
+    ".tenetora/workflows",
+    ".tenetora/wiki",
+    ".tenetora/docs",
+    ".tenetora/guardrails"
+  ],
+  "governance_context_slots": {
+    "build": [
+      [
+        ".tenetora/rules/build-and-deps.md",
+        ".tenetora/rules/project.md"
+      ],
+      [
+        ".tenetora/rules/dependency-change.md",
+        ".tenetora/rules/project-meta.md"
+      ],
+      [
+        ".tenetora/workflows/verification.md"
+      ]
+    ],
+    "test": [
+      [
+        ".tenetora/rules/testing.md",
+        ".tenetora/rules/verification-claims.md"
+      ],
+      [
+        ".tenetora/workflows/verification.md"
+      ],
+      [
+        ".tenetora/guardrails/quality-gates.md"
+      ]
+    ],
+    "commit": [
+      [
+        ".tenetora/rules/git-safety.md",
+        ".tenetora/rules/git.md"
+      ],
+      [
+        ".tenetora/rules/security-boundary.md",
+        ".tenetora/rules/security.md"
+      ],
+      [
+        ".tenetora/guardrails/checks/secret-scan.sh"
+      ]
+    ],
+    "external-input": [
+      [
+        ".tenetora/rules/prompt-injection.md"
+      ],
+      [
+        ".tenetora/workflows/untrusted-input.md"
+      ],
+      [
+        ".tenetora/skills/prompt-guard.md"
+      ]
+    ],
+    "change-impact": [
+      [
+        ".tenetora/workflows/change-impact-preflight.md"
+      ]
+    ]
+  },
+  "rules": {
+    "weak-project-map-quality": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": ".tenetora/wiki/project-map.md",
+      "message": "Project map does not preserve extracted module structure, provenance, and verification hints.",
+      "recommendation": "Refresh or edit .tenetora/wiki/project-map.md so agents can navigate modules with Source markers and commands.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "changes-runtime-noise": {
+      "severity": "warning",
+      "category": "stability",
+      "path": ".tenetora/changes",
+      "message": ".tenetora/changes has many top-level files, which makes current runtime context harder for agents to consume.",
+      "recommendation": "Keep only current summaries at the top level and archive older reports under .tenetora/changes/archive/.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-extraction-evidence": {
+      "severity": "block",
+      "category": "reliability",
+      "path": ".tenetora/changes",
+      "message": "No extraction evidence JSON was found.",
+      "recommendation": "In your AI conversation, ask: Use Tenetora to update or repair this project's governance.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-runtime-state-not-ignored": {
+      "severity": "warning",
+      "category": "stability",
+      "path": ".tenetora/.gitignore",
+      "message": "Volatile alignment session, history, or lock state is not fully ignored.",
+      "recommendation": "Upgrade Tenetora or run `tenetora repair --apply --fix alignment-lifecycle`.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-lifecycle-over-cap": {
+      "severity": "block",
+      "category": "control",
+      "path": ".tenetora/state/alignment-lifecycle.json",
+      "message": "Open alignment goals exceed the hard lifecycle cap.",
+      "recommendation": "Archive or complete stale goals before starting another alignment.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-session-unresolved": {
+      "severity": "warning",
+      "category": "control",
+      "path": ".tenetora/state/alignment-sessions/{detail}.json",
+      "message": "Decision alignment session is `{detail}` and has not produced a confirmed handoff; no conversation was selected implicitly.",
+      "recommendation": "Resume, confirm, accept an explicit risk, or abandon the session before restricted high-risk work.",
+      "message_params": [
+        "status"
+      ],
+      "recommendation_params": []
+    },
+    "alignment-handoff-stale": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": ".tenetora/state/current-alignment.json",
+      "message": "Current alignment fingerprint, handoff hash, or relative document pointer is stale.",
+      "recommendation": "Ask the user to invoke `tenetora-align` for the current goal, then regenerate the handoff.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "subagent-report-cache-not-ignored": {
+      "severity": "block",
+      "category": "control",
+      "path": ".tenetora/.gitignore",
+      "message": "Temporary subagent reports are not excluded from shared harness content.",
+      "recommendation": "Run `tenetora repair --apply --fix subagent-governance` before recording reports.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "delegation-runtime-state-not-ignored": {
+      "severity": "warning",
+      "category": "stability",
+      "path": ".tenetora/.gitignore",
+      "message": "Volatile delegation runtime state is not ignored.",
+      "recommendation": "Run `tenetora repair --apply --fix subagent-governance`.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "subagent-review-cycle-missing": {
+      "severity": "warning",
+      "category": "control",
+      "path": ".tenetora/state/loop-state.json",
+      "message": "Bounded subagent review-cycle state is missing.",
+      "recommendation": "Run `tenetora repair --apply --fix subagent-governance`.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "subagent-report-cache-over-limit": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "",
+      "message": "Subagent report cache contains {detail} files; the supported limit is {detail}.",
+      "recommendation": "Run `tenetora delegation --cleanup`.",
+      "message_params": [
+        "len(reports)",
+        "delegation_state.MAX_REPORTS"
+      ],
+      "recommendation_params": []
+    },
+    "entrypoint-not-linked": {
+      "severity": "block",
+      "category": "stability",
+      "path": "AGENTS.md",
+      "message": "AGENTS.md does not point agents to .tenetora/README.md.",
+      "recommendation": "Keep AGENTS.md as a thin compatibility entry that directs tools into .tenetora.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-entrypoint-legacy": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "CLAUDE.md",
+      "message": "CLAUDE.md still uses the retired Agent Harness entrypoint marker.",
+      "recommendation": "Run tenetora repair --apply --fix claude-entrypoint to rewrite only the thin adapter.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-local-entrypoint-legacy": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "CLAUDE.local.md",
+      "message": "CLAUDE.local.md still uses the retired Agent Harness entrypoint marker.",
+      "recommendation": "Run tenetora repair --apply --fix claude-local-entrypoint to rewrite only the thin adapter.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-local-target-mismatch": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "CLAUDE.local.md",
+      "message": "CLAUDE.local.md routes to a harness target that does not match the current .tenetora git policy.",
+      "recommendation": "Run tenetora repair --check, then apply the reported claude-local-entrypoint repair if available.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "no-project-verification-command": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": ".tenetora/workflows/verification.md",
+      "message": "No project-native verification command was detected.",
+      "recommendation": "Add real build, test, lint, or compile commands once the project has them.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "legacy-commit-hook-runtime": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "Retired Agent Harness Git hook configuration is present and does not count as an active Tenetora guard.",
+      "recommendation": "Run `tenetora hooks --install` to back up and rewrite managed hooks with the canonical CLI.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-governance-context-coverage": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": ".tenetora/rules",
+      "message": "No rule, workflow, or guardrail file covers the `{detail}` task context.",
+      "recommendation": "Add project-specific rules or workflows for `{detail}`, or run `tenetora rules --context {detail}` to inspect missing slots.",
+      "message_params": [
+        "context"
+      ],
+      "recommendation_params": [
+        "context",
+        "context"
+      ]
+    },
+    "governance-trail-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "No governance trail is recorded, so audit cannot tell whether agents consumed rules, guards, or verification gates.",
+      "recommendation": "Use `tenetora rules --context <type>` and `tenetora guard --action <action>` during agent work.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "governance-trail-invalid": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The governance trail exists but is not valid JSON with an events array.",
+      "recommendation": "Regenerate the trail by using `tenetora rules` and `tenetora guard`; remove the invalid file after review.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "governance-trail-empty": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The governance trail has no events, so rule and guardrail consumption cannot be measured.",
+      "recommendation": "Use `tenetora rules --context <type>` and `tenetora guard --action <action>` during agent work.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-guard-history-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The latest routed task has an unresolved high-risk alignment guard without a valid alignment proof.",
+      "recommendation": "Complete the alignment lifecycle and rerun `tenetora guard --action alignment --goal '<goal>' --risk-level high` before restricted execution; a low-risk pass cannot clear this warning.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "rules-context-history-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "No rules-context event is recorded; agents may be bypassing task-specific rule loading.",
+      "recommendation": "Call `tenetora rules --context <build|test|commit|security|external-input|harness>` before task-specific work.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "guard-action-history-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "No guard-action event is recorded; action-triggered guardrails may not be used before risky actions.",
+      "recommendation": "Call `tenetora guard --action commit|rules|external-input` at the matching decision points.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "verification-completion-history-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "No completion verification-claim event is recorded; partial checks cannot prove task completion.",
+      "recommendation": "Run `tenetora guard --action claim --claim-kind completion --verification-command '<full-command>' --verification-status passed` after the full verification command.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-evidence-derived-guardrail": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "Extraction evidence can derive a {detail}, but the generated check is missing.",
+      "recommendation": "Ask your AI to use Tenetora to update the project, then review the generated {detail} guardrail.",
+      "message_params": [
+        "missing_name"
+      ],
+      "recommendation_params": [
+        "display_name"
+      ]
+    },
+    "missing-harness": {
+      "severity": "block",
+      "category": "",
+      "path": ".tenetora",
+      "message": ".tenetora directory is missing.",
+      "recommendation": "In your AI conversation, ask: Use Tenetora to initialize this project.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-required-file": {
+      "severity": "",
+      "category": "",
+      "path": "",
+      "message": "Required harness file is missing: {detail}.",
+      "recommendation": "Re-run initialization or restore the missing harness document.",
+      "message_params": [
+        "rel"
+      ],
+      "recommendation_params": []
+    },
+    "secret-in-harness": {
+      "severity": "block",
+      "category": "control",
+      "path": "",
+      "message": "Harness content appears to contain a secret or private credential.",
+      "recommendation": "Remove the value, rotate the affected credential, and store secrets outside tracked harness files.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "local-path-in-harness": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "Harness content contains a local absolute path.",
+      "recommendation": "Replace local-only paths with repository-relative paths or environment variables.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "stale-content-pattern": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "",
+      "message": "Harness content contains a stale placeholder or copied markup pattern.",
+      "recommendation": "Replace placeholder content with current project guidance.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-verification-gate": {
+      "severity": "block",
+      "category": "reliability",
+      "path": "",
+      "message": "Harness content allows agents to skip verification.",
+      "recommendation": "Require the smallest meaningful verification command before completion claims.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "uncontrolled-autonomous-action": {
+      "severity": "block",
+      "category": "control",
+      "path": "",
+      "message": "Harness content allows broad destructive, commit, push, or unapproved actions.",
+      "recommendation": "Require explicit user approval for destructive commands, commits, pushes, and broad filesystem changes.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "runtime-contract-missing": {
+      "severity": "warning",
+      "category": "stability",
+      "path": ".tenetora/README.md",
+      "message": "README.md does not expose a Runtime Contract for agents to reload after context compaction.",
+      "recommendation": "Add a short Runtime Contract near the top of .tenetora/README.md.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "guardrail-consumption-missing": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "",
+      "recommendation": "Document when to run tenetora run-all or .tenetora/guardrails/checks/run-all.sh, and require a reason when skipped.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-consumption-missing": {
+      "severity": "warning",
+      "category": "control",
+      "path": ".tenetora/workflows/task-start.md",
+      "message": "Task start does not route high-risk ambiguity through decision alignment and its guard.",
+      "recommendation": "Run `tenetora repair --apply --fix alignment-lifecycle`, then refresh and review the source-preserving task-start candidate.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "alignment-state-invalid": {
+      "severity": "block",
+      "category": "control",
+      "path": ".tenetora/state",
+      "message": "Decision alignment state is invalid: {detail}",
+      "recommendation": "Inspect the damaged state, then resume or abandon it with `tenetora alignment`; realign before high-risk work.",
+      "message_params": [
+        "exc"
+      ],
+      "recommendation_params": []
+    },
+    "subagent-review-cycle-unbounded": {
+      "severity": "block",
+      "category": "control",
+      "path": ".tenetora/state/loop-state.json",
+      "message": "Subagent review-cycle limits are missing or exceed the supported 3 review / 2 repair boundary.",
+      "recommendation": "Repair loop state before allowing implementer dispatch.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "entrypoint-drift-risk": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "",
+      "message": "Managed entrypoint has content outside the Tenetora block and may drift from .tenetora.",
+      "recommendation": "Move stable rules into .tenetora and run tenetora refresh --migrate merge --entrypoints merge.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "tool-rule-drift-risk": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "",
+      "message": "Tool-specific rule directory exists and may drift from .tenetora.",
+      "recommendation": "Keep tool-specific rules thin or mirror the rule into .tenetora/rules with provenance.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-entrypoint-unmanaged": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "CLAUDE.md",
+      "message": "CLAUDE.md contains substantive Claude instructions outside Tenetora governance.",
+      "recommendation": "Run tenetora repair --check, then apply the reported claude-entrypoint repair if available.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-local-entrypoint-unmanaged": {
+      "severity": "warning",
+      "category": "stability",
+      "path": "CLAUDE.local.md",
+      "message": "CLAUDE.local.md contains substantive local instructions outside Tenetora governance.",
+      "recommendation": "Run tenetora repair --check, then apply the reported claude-local-entrypoint repair if available.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "claude-local-migration-incomplete": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": "",
+      "message": "CLAUDE.local.md was routed into .tenetora but the migrated local content is still an omitted placeholder.",
+      "recommendation": "Run tenetora repair --check, then apply the reported claude-local-entrypoint repair if a backup is available.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-provenance-marker": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": "",
+      "message": "Harness knowledge has no Source, Inference, or Unknown marker.",
+      "recommendation": "Add provenance so agents can distinguish facts, inferences, and unknowns.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "low-content-density": {
+      "severity": "warning",
+      "category": "content_density",
+      "path": "",
+      "message": "A runtime harness document is placeholder-only and adds little usable context for agents.",
+      "recommendation": "Replace it with project-specific guidance or remove it from the runtime harness.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "detected-command-not-documented": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": ".tenetora/workflows/verification.md",
+      "message": "Detected verification commands are not documented in the workflow.",
+      "recommendation": "Add detected project-native commands to .tenetora/workflows/verification.md.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-module-evidence": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": ".tenetora/state/modules/{detail}/evidence.json",
+      "message": "Requested module evidence is missing or invalid.",
+      "recommendation": "Run tenetora refresh --strategy diff or init --write to regenerate module evidence state.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "missing-evidence-source": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": "",
+      "message": "A source file referenced by extraction evidence no longer exists.",
+      "recommendation": "Refresh the harness evidence and update derived wiki, rules, workflows, and guardrails.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "transient-source-jitter": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "A source file changed while evidence freshness was being checked.",
+      "recommendation": "Re-run audit after the IDE or formatter is idle; do not refresh evidence from an unstable file snapshot.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "stale-extraction-evidence": {
+      "severity": "warning",
+      "category": "reliability",
+      "path": "",
+      "message": "A source file has changed since the latest extraction evidence was generated.",
+      "recommendation": "Run tenetora refresh --strategy diff and review the generated update artifacts.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "guardrail-recipe-not-documented": {
+      "severity": "warning",
+      "category": "control",
+      "path": ".tenetora/guardrails/quality-gates.md",
+      "message": "A guardrail recipe from extraction evidence is not documented in quality gates.",
+      "recommendation": "Regenerate or update .tenetora/guardrails/quality-gates.md so recipe sources, commands, and status are visible.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "verification-latest-failed": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The latest verification event is not passed; completion history cannot cover a newer failure or block.",
+      "recommendation": "Report the latest failure or blocker, then run a new full completion verification before claiming completion.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "non-executable-evidence-derived-guardrail": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "The {detail} check exists but is not executable.",
+      "recommendation": "Mark the guardrail script executable or regenerate the harness files.",
+      "message_params": [
+        "display_name"
+      ],
+      "recommendation_params": []
+    },
+    "evidence-derived-guardrail-not-wired": {
+      "severity": "warning",
+      "category": "control",
+      "path": ".tenetora/guardrails/checks/run-all.sh",
+      "message": "The {detail} check is not wired into run-all.sh.",
+      "recommendation": "Add {detail} to the generated guardrail runner or regenerate the harness files.",
+      "message_params": [
+        "display_name"
+      ],
+      "recommendation_params": [
+        "Path(script_rel).name"
+      ]
+    },
+    "invalid-extraction-evidence": {
+      "severity": "block",
+      "category": "reliability",
+      "path": "",
+      "message": "Extraction evidence JSON is invalid.",
+      "recommendation": "Regenerate the evidence file or fix the JSON syntax.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "delegation-state-invalid": {
+      "severity": "block",
+      "category": "control",
+      "path": "",
+      "message": "Delegation state is invalid: {detail}",
+      "recommendation": "Inspect the damaged runtime state and rerun `tenetora delegation --status` after recovery.",
+      "message_params": [
+        "exc"
+      ],
+      "recommendation_params": []
+    },
+    "verification-latest-not-completion": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The latest verification event is only partial; it cannot satisfy the completion gate.",
+      "recommendation": "Run a new full verification and record a claim with --claim-kind completion before reporting completion.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "strict-subagent-soft-boundary": {
+      "severity": "block",
+      "category": "control",
+      "path": "",
+      "message": "{detail} dispatch used prompt-only enforcement, which cannot satisfy its role contract.",
+      "recommendation": "Record the attempt unavailable, then use a hard or contract-matching inherited boundary.",
+      "message_params": [
+        "role"
+      ],
+      "recommendation_params": []
+    },
+    "subagent-contract-hash-missing": {
+      "severity": "block",
+      "category": "reliability",
+      "path": "",
+      "message": "An explicitly resolved dispatch has no role contract hash.",
+      "recommendation": "Rerun the dispatch through the current `tenetora delegation` CLI.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "verification-claim-proof-missing": {
+      "severity": "warning",
+      "category": "governance_effectiveness",
+      "path": "",
+      "message": "The latest completion verification-claim event lacks a valid Tenetora claim proof, so completion evidence can be spoofed.",
+      "recommendation": "Use `tenetora guard --action claim --claim-kind completion --verification-command '<full-command>' --verification-status passed` and include the returned claim proof in the completion report.",
+      "message_params": [],
+      "recommendation_params": []
+    },
+    "subagent-soft-boundary": {
+      "severity": "warning",
+      "category": "control",
+      "path": "",
+      "message": "{detail} used prompt-only enforcement; the independent context was not permission-isolated.",
+      "recommendation": "Prefer a dedicated agent or a host boundary that can be declared hard or inherited.",
+      "message_params": [
+        "role"
+      ],
+      "recommendation_params": []
+    }
+  },
+  "dimension_summaries": {
+    "stability": {
+      "pass": "entry map, project navigation, and instruction shape are stable enough for agent work",
+      "warn": "entry map or navigation needs attention before agents can work consistently",
+      "fail": "entry map or instruction structure can cause unstable agent behavior"
+    },
+    "reliability": {
+      "pass": "evidence, provenance, project map, and verification workflow are reliable enough for agent work",
+      "warn": "evidence, provenance, project map, or verification workflow needs attention",
+      "fail": "missing evidence, provenance, or verification can make agent output unreliable"
+    },
+    "control": {
+      "pass": "guardrail checks, secret controls, and approval boundaries are present",
+      "warn": "guardrail wiring or control boundaries need attention",
+      "fail": "missing guardrail checks or unsafe instructions can let agents act outside control boundaries"
+    },
+    "content_density": {
+      "pass": "runtime harness documents contain enough project-specific signal for agent work",
+      "warn": "runtime harness documents contain placeholder-only or low-signal content",
+      "fail": "runtime harness content density is too weak for reliable agent consumption"
+    },
+    "governance_effectiveness": {
+      "pass": "rules, action guards, and verification gates are being consumed and recorded by agent work",
+      "warn": "governance mechanisms exist but consumed rule/guard/verification history is incomplete or unrecorded",
+      "fail": "rules and guardrails are not measurably consumed by agent work"
+    }
+  },
+  "test_framework_conflicts": {
+    "javascript": {
+      "vitest": [
+        "jest",
+        "mocha",
+        "jasmine",
+        "ava"
+      ],
+      "jest": [
+        "vitest",
+        "mocha",
+        "jasmine",
+        "ava"
+      ],
+      "mocha": [
+        "vitest",
+        "jest",
+        "jasmine",
+        "ava"
+      ],
+      "jasmine": [
+        "vitest",
+        "jest",
+        "mocha",
+        "ava"
+      ],
+      "ava": [
+        "vitest",
+        "jest",
+        "mocha",
+        "jasmine"
+      ]
+    },
+    "python": {
+      "pytest": [
+        "nose",
+        "nose2"
+      ],
+      "nose": [
+        "pytest",
+        "nose2"
+      ],
+      "nose2": [
+        "pytest",
+        "nose"
+      ]
+    },
+    "jvm": {
+      "testng": [
+        "junit"
+      ],
+      "junit": [
+        "testng"
+      ]
+    }
+  },
+  "baseline": "36b185d6ed45c4918fa63284c88257e7c616cd47",
+  "source_sha256": "e4c974eb591d15ad32b1c7a94373b4c42ca0072a6f31ce4c791f8e4551622811"
+}

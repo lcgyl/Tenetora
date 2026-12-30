@@ -11,16 +11,23 @@ Initialize a repository-level `.tenetora` baseline. Empty projects get only a ne
 
 ## Freshness Gate
 
-Before using cached instructions, ensure the CLI and read the latest runtime copy:
+Select the managed launcher for the current installation. Use the configured
+`TENETORA_HOME` or the user's default `.tenetora` directory. The launcher is
+`bin/tenetora` on macOS and Linux and `bin/tenetora.exe` on Windows. Use its
+absolute path for the rest of the workflow, including when PATH lacks Tenetora.
+A PATH result is usable after matching it to the selected installation.
 
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-<returned-absolute-command> skill-instructions --skill tenetora-init
+Run `version --json` through that launcher and confirm that `engine` is `go`. Read the
+runtime copy of this Skill through the same absolute launcher:
+
+```text
+<absolute-tenetora> skill-instructions --skill tenetora-init
 ```
 
-`<tenetora-skill-dir>` means this exact skill instance loaded by the current host. Use the JSON `command` absolute path for every later CLI call. Never fall back to another host's `.agents/skills`, `.codex/skills`, `.claude/skills`, `.cursor/skills`, `.opencode/skills`, or `.zcode/skills`; never use or persist `PYTHONPATH=<tool-skill>/cli python -m tenetora.cli` as an alias, rule, or normal invocation. Direct `PYTHONPATH` execution is only a bounded diagnostic from a checked-out Tenetora source tree.
-
-If the returned content differs from this loaded skill, follow the returned instructions instead of cached text.
+Use the embedded instructions if they differ from the cached Skill. A missing
+or invalid launcher needs the documented native installation or repair
+workflow. Handle either operation separately from project governance.
+Resolve the runtime home independently of host Skill directories.
 
 ## Host Dispatch Availability Gate
 
@@ -53,17 +60,6 @@ Do not use this skill to update an already healthy `.tenetora`; use `tenetora-up
 - Do not use for post-init acceptance; use `tenetora-audit`.
 - Do not silently migrate or rewrite source entry files without user-selected migration and entrypoint modes.
 
-## Required Setup
-
-Locate the installed `tenetora` router skill and ensure the shared CLI:
-
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-```
-
-Use the returned absolute command path for all CLI calls, including when `path_ready` is false.
-Treat `available: true` plus `path_ready: false` as usable. Continue silently with the returned absolute `command`; PATH is optional terminal ergonomics and should be mentioned only when the user asks about direct terminal invocation.
-
 ## Decisions Before Writing
 
 Ask or require explicit parameters for:
@@ -92,7 +88,7 @@ tenetora install --path . --tools codex --codex-hooks project
 
 Non-interactive init must remain Skills-only and print that command without writing `.codex/hooks.json`. The `不再提醒` preference is machine-local under `~/.tenetora/state/projects/`, not shared `.tenetora` state. Do not edit `.codex/hooks.json` directly; the CLI owns structured merge, backup, Git tracking checks, conflict prevention, and removal.
 
-Use `tenetora/references/tool-config-registry.md` when judging whether a tool-native file is valid. Treat `CLAUDE.local.md` as a local-personal entrypoint that still belongs in unified governance: detect it, migrate it, back it up, and rewrite it as a thin adapter when `--entrypoints merge` is selected. If `.tenetora/` is ignored, store its content in `.tenetora/agents/claude-local.md`; if `.tenetora/` is tracked, store it in ignored `.tenetora/local/agents/claude-local.md`. Treat `.claude/settings.local.json` as local tool-private config: do not list it as a migration candidate, do not hash it into evidence, and do not copy raw private config into shared harness docs or `.tenetora/changes/backups/`.
+Use the selected launcher with `tenetora audit-configs` to inspect registered tool-native configuration paths. Treat `CLAUDE.local.md` as a local-personal entrypoint that still belongs in unified governance: detect it, migrate it, back it up, and rewrite it as a thin adapter when `--entrypoints merge` is selected. If `.tenetora/` is ignored, store its content in `.tenetora/agents/claude-local.md`; if `.tenetora/` is tracked, store it in ignored `.tenetora/local/agents/claude-local.md`. Treat `.claude/settings.local.json` as local tool-private config: do not list it as a migration candidate, do not hash it into evidence, and do not copy raw private config into shared harness docs or `.tenetora/changes/backups/`.
 
 ## Empty Project Workflow
 
@@ -142,7 +138,7 @@ Generated workflows must make guardrails consumable at runtime:
 
 - `.tenetora/workflows/task-start.md` tells agents when to run `tenetora run-all` or `.tenetora/guardrails/checks/run-all.sh`, and to record a reason when guardrails are skipped.
 - `.tenetora/workflows/verification.md` treats `tenetora run-all` as the preferred harness guardrail runner, with `.tenetora/guardrails/checks/run-all.sh` as fallback, and still requires project-specific verification.
-- `.tenetora/guardrails/custom/` is reserved for project-specific checks. Prefer `.py` hooks for cross-platform CI; use `tenetora run-all --runner python` when bash is unavailable.
+- `.tenetora/guardrails/custom/` is reserved for project-specific checks. Run the built-in checks with `tenetora run-all`. Existing project scripts keep their own interpreter requirements.
 - `.tenetora/changes/INDEX.md` summarizes current change artifacts. Prefer it plus `.tenetora/state/current-evidence.json` over browsing historical `.tenetora/changes/archive/` files.
 
 ## Migration Rules

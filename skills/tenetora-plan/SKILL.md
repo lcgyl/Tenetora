@@ -15,18 +15,23 @@ second project-management system.
 
 ## Freshness Gate
 
-Before using cached instructions, ensure the CLI and read the latest runtime
-copy from this exact skill instance loaded by the current host:
+Select the managed launcher for the current installation. Use the configured
+`TENETORA_HOME` or the user's default `.tenetora` directory. The launcher is
+`bin/tenetora` on macOS and Linux and `bin/tenetora.exe` on Windows. Use its
+absolute path for the rest of the workflow, including when PATH lacks Tenetora.
+A PATH result is usable after matching it to the selected installation.
 
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-<returned-absolute-command> skill-instructions --skill tenetora-plan
+Run `version --json` through that launcher and confirm that `engine` is `go`. Read the
+runtime copy of this Skill through the same absolute launcher:
+
+```text
+<absolute-tenetora> skill-instructions --skill tenetora-plan
 ```
 
-Use the returned absolute command. Do not select another host's `.codex/skills`
-or `.claude/skills` path, persist a `PYTHONPATH=<tool-skill>/cli` fallback, or
-treat an unavailable hook as proof that this skill cannot run. If the runtime
-content differs from cached text, follow the returned instructions instead of cached text.
+Use the embedded instructions if they differ from the cached Skill. A missing
+or invalid launcher needs the documented native installation or repair
+workflow. Handle either operation separately from project governance.
+Resolve the runtime home independently of host Skill directories.
 
 ## Trigger Matrix
 

@@ -11,16 +11,23 @@ Audit whether `.tenetora` can support stable, reliable, controlled agent work. T
 
 ## Freshness Gate
 
-Before using cached instructions, ensure the CLI and read the latest runtime copy:
+Select the managed launcher for the current installation. Use the configured
+`TENETORA_HOME` or the user's default `.tenetora` directory. The launcher is
+`bin/tenetora` on macOS and Linux and `bin/tenetora.exe` on Windows. Use its
+absolute path for the rest of the workflow, including when PATH lacks Tenetora.
+A PATH result is usable after matching it to the selected installation.
 
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-<returned-absolute-command> skill-instructions --skill tenetora-audit
+Run `version --json` through that launcher and confirm that `engine` is `go`. Read the
+runtime copy of this Skill through the same absolute launcher:
+
+```text
+<absolute-tenetora> skill-instructions --skill tenetora-audit
 ```
 
-`<tenetora-skill-dir>` means this exact skill instance loaded by the current host. Use the JSON `command` absolute path for every later CLI call. Never fall back to another host's `.agents/skills`, `.codex/skills`, `.claude/skills`, `.cursor/skills`, `.opencode/skills`, or `.zcode/skills`; never use or persist `PYTHONPATH=<tool-skill>/cli python -m tenetora.cli` as an alias, rule, or normal invocation. Direct `PYTHONPATH` execution is only a bounded diagnostic from a checked-out Tenetora source tree.
-
-If the returned content differs from this loaded skill, follow the returned instructions instead of cached text.
+Use the embedded instructions if they differ from the cached Skill. A missing
+or invalid launcher needs the documented native installation or repair
+workflow. Handle either operation separately from project governance.
+Resolve the runtime home independently of host Skill directories.
 
 ## Host Dispatch Availability Gate
 
@@ -52,16 +59,6 @@ Before recording `unavailable` for any portable subagent role, inspect the curre
 - Do not use to refresh stale evidence or merge rules; recommend `tenetora-update`.
 - Do not treat a passing validation as enough if strict audit reports blockers.
 
-## Required Setup
-
-Locate the installed `tenetora` router skill and ensure the shared CLI:
-
-```bash
-python3 <tenetora-skill-dir>/scripts/ensure_cli.py --install --json
-```
-
-Treat `available: true` plus `path_ready: false` as usable. Continue silently with the absolute `command` value returned by `ensure_cli.py`; PATH is optional terminal ergonomics and should be mentioned only when the user asks about direct terminal invocation.
-
 ## Audit Commands
 
 Run:
@@ -78,7 +75,7 @@ If guardrails exist, also run:
 tenetora run-all
 ```
 
-Use `tenetora run-all --runner python` when bash is unavailable or when CI needs a platform-neutral runner.
+The built-in checks run through the Go launcher on each platform. Project custom scripts still require their own interpreter. Record a missing interpreter as a failed or unavailable check according to the actual result.
 
 Finally record session state when appropriate:
 
